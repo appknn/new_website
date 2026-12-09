@@ -8,18 +8,27 @@ type Project = {
 export const projects: Project[] = [
   {
     name: 'Warehouse Sortation Simulator',
-    stack: 'Python [G PostgreSQL [G Docker',
+    stack: 'Python / PostgreSQL / SQL / Docker / VS Code / Git Bash / Flask',
     description: 'Simulates warehouse sortation and records package outcomes in PostgreSQL.',
+    url: 'https://github.com/appknn/warehouse-sortation-simulator'
   },
   {
     name: 'Pomodoro Timer',
-    stack: 'Python [G PyQt6',
+    stack: 'Python / PyQt6 / Git / Github',
     description: 'A desktop timer with a graphical countdown for focused work sessions.',
+    url: 'https://github.com/appknn/pomodoro-timer.git'
+  },
+  {
+    name: 'Personal Website',
+    stack: 'React / TypeScript / HTML / CSS / Vite / Node.js / npm / GitHub Actions / GitHub Pages',
+    description: 'Built a responsive portfolio with smooth navigation and scroll-driven background animations.',
+    url: 'https://github.com/appknn/new_website',
   },
   {
     name: 'Retail Sales Analysis',
-    stack: 'Python [G pandas',
+    stack: 'Python / Pandas / NumPy / Matplotlib / Seaborn / Jupter Notebook / Power BI',
     description: 'Cleans retail transaction data and examines prices, quantities, and spending across categories.',
+    url: 'https://github.com/appknn/messy-retail-analysis.git'
   },
 ]
 
