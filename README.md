@@ -1,32 +1,24 @@
-# React + TypeScript + Vite
+# Rahul Krishna | Personal Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A portfolio of software projects, data analysis, and work experience, built with React, TypeScript, CSS, and Vite.
 
-Currently, two official plugins are available:
+[Live portfolio](https://appknn.github.io/new_website/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Local development
 
-## React Compiler
+Use Node.js 24, which matches the GitHub Actions workflow.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Run `npm run lint` to check the code or `npm run build` to create the production site in `dist`. Use `npm run preview` to check that build locally.
+
+## Project structure
+
+- `src/App.tsx` renders the navigation, experience, projects, and contact links.
+- `src/portfolio.ts` stores project descriptions, technology tags, and repository links.
+- `src/index.css` defines the layout, theme, and scroll-driven effects.
+
+GitHub Actions builds and deploys the site to GitHub Pages when changes land on `main`.
