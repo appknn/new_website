@@ -42,7 +42,7 @@ export default function App() {
               Dry Bean Breeding &amp; Computational Biology
             </p>
             <p>
-              Built the backend for BeanGPT, a Python tool that turns machine-learning 
+              Built the backend for BeanGPT, a Python tool that turns machine-learning
               yield predictions into actionable recommendations for dry bean breeders.
             </p>
             <ul className="tech-tags" aria-label="Technologies used">
@@ -105,7 +105,7 @@ export default function App() {
               <h3>{name}</h3>
               <p>{description}</p>
               <ul className="tech-tags" aria-label="Technologies used">
-                {stack.split(/\s*[/·]\s*/).map((technology) => (
+                {stack.map((technology) => (
                   <li key={technology}>{technology}</li>
                 ))}
               </ul>
