@@ -20,7 +20,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Personal Website',
-    stack: ['React', 'TypeScript', 'HTML', 'CSS', 'Vite', 'Node.js', 'npm', 'GitHub Actions', 'GitHub Pages'],
+    stack: ['React', 'TypeScript', 'HTML', 'CSS', 'Vite', 'Node.js', 'GitHub Actions', 'GitHub Pages'],
     description: 'Built a responsive portfolio with smooth navigation and scroll-driven background animations.',
     url: 'https://github.com/appknn/new_website',
   },
