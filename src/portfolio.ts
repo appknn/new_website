@@ -8,7 +8,7 @@ type Project = {
 export const projects: Project[] = [
   {
     name: 'Warehouse Sortation Simulator',
-    stack: ['Python', 'PostgreSQL', 'SQL', 'Docker', 'VS Code', 'Git Bash', 'Flask'],
+    stack: ['Python', 'PostgreSQL', 'SQL', 'Docker', 'Flask'],
     description: 'Simulates warehouse sortation and records package outcomes in PostgreSQL.',
     url: 'https://github.com/appknn/warehouse-sortation-simulator',
   },
