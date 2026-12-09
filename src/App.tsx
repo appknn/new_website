@@ -1,122 +1,144 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import {
+  FaEnvelope,
+  FaFlask,
+  FaGithub,
+  FaLinkedinIn,
+  FaSeedling,
+} from 'react-icons/fa'
+import { githubUrl, projects } from './portfolio'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
+    <main>
+      <nav id="home" className="site-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <header className="hero">
+        <p className="hero-greeting">Hi, my name is</p>
+        <h1>Rahul Krishna</h1>
+      </header>
+
+      <section id="experience" className="showcase-section">
+        <h2>Experience</h2>
+
+        <article className="showcase-row">
+          <a
+            className="showcase-icon"
+            href="https://uogbeans.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit the Dry Bean Breeding and Computational Biology program (opens in a new tab)"
+          >
+            <FaSeedling aria-hidden="true" />
+          </a>
+
+          <div>
+            <h3>Software Developer</h3>
+            <p className="showcase-org">
+              Dry Bean Breeding &amp; Computational Biology
+            </p>
+            <p>
+              Built the backend for BeanGPT, a Python tool that turns machine-learning 
+              yield predictions into actionable recommendations for dry bean breeders.
+            </p>
+            <ul className="tech-tags" aria-label="Technologies used">
+              <li>Python</li>
+              <li>R</li>
+              <li>SQL</li>
+              <li>GitHub</li>
+              <li>CI/CD</li>
+            </ul>
+          </div>
+        </article>
+
+        <article className="showcase-row">
+          <a
+            className="showcase-icon"
+            href="https://uwaterloo.ca/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit the University of Waterloo (opens in a new tab)"
+          >
+            <FaFlask aria-hidden="true" />
+          </a>
+
+          <div>
+            <h3>Laboratory Analyst</h3>
+            <p className="showcase-org">University of Waterloo</p>
+            <p>
+              Validated analytical results and wrote Python scripts to automate
+              data processing and quality-control checks.
+            </p>
+            <ul className="tech-tags" aria-label="Technologies used">
+              <li>Python</li>
+              <li>Excel</li>
+              <li>LIMS</li>
+            </ul>
+          </div>
+        </article>
       </section>
 
-      <div className="ticks"></div>
+      <section id="projects" className="showcase-section">
+        <h2>Projects</h2>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
+        {projects.map(({ name, stack, description, url }) => (
+          <article className="showcase-row" key={name}>
+            {url ? (
+              <a
+                className="showcase-icon"
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${name} on GitHub (opens in a new tab)`}
+              >
+                <FaGithub aria-hidden="true" />
               </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
+            ) : (
+              <span aria-hidden="true" />
+            )}
+
+            <div>
+              <h3>{name}</h3>
+              <p>{description}</p>
+              <ul className="tech-tags" aria-label="Technologies used">
+                {stack.split(/\s*[/·]\s*/).map((technology) => (
+                  <li key={technology}>{technology}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
       </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <footer id="contact" className="contact-footer">
+        <nav className="contact-links" aria-label="Contact links">
+          <a href="mailto:rahulvinodkr@gmail.com" aria-label="Email Rahul">
+            <FaEnvelope aria-hidden="true" />
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/rahul-krishna1401/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn (opens in a new tab)"
+          >
+            <FaLinkedinIn aria-hidden="true" />
+          </a>
+
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub (opens in a new tab)"
+          >
+            <FaGithub aria-hidden="true" />
+          </a>
+        </nav>
+      </footer>
+    </main>
   )
 }
-
-export default App
