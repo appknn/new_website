@@ -16,6 +16,7 @@ A personal portfolio showcasing my software and data projects, my experience as 
 | --- | --- |
 | Interface | React, TypeScript, HTML, CSS, React Icons |
 | Development | Vite, npm, Oxlint |
+| Testing | Vitest, React Testing Library, jsdom, jest-dom |
 | Deployment | GitHub Actions, GitHub Pages |
 
 ## Run locally
@@ -36,6 +37,22 @@ Open the **Local** URL printed by Vite.
 | `npm run lint` | Run Oxlint checks. |
 | `npm run build` | Check TypeScript and generate the production site in `dist/`. |
 | `npm run preview` | Serve the production build locally after building it. |
+
+## Testing
+
+After installing dependencies with `npm ci`, run the test suite from the repository root:
+
+```bash
+npm test
+```
+
+Vitest runs the suite once in jsdom. React Testing Library renders the app and checks that:
+
+- Every project in `src/portfolio.ts` appears in the Projects section.
+- Each project link uses the configured repository URL and opens in a new tab.
+- Every main navigation link points to an element on the page.
+
+A passing run reports `Tests 3 passed (3)`. The assertions are in `src/App.test.tsx`, and Vitest loads the shared setup from `src/test/setup.ts`.
 
 ## Project structure
 
