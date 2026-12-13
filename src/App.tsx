@@ -4,8 +4,8 @@ import {
   FaGithub,
   FaLinkedinIn,
   FaSeedling,
-} from 'react-icons/fa'
-import { githubUrl, projects } from './portfolio'
+} from "react-icons/fa";
+import { githubUrl, projects, upcomingProjects } from "./portfolio";
 
 export default function App() {
   return (
@@ -42,8 +42,9 @@ export default function App() {
               Dry Bean Breeding &amp; Computational Biology
             </p>
             <p>
-              Built the backend for BeanGPT, a Python tool that turns machine-learning
-              yield predictions into actionable recommendations for dry bean breeders.
+              Built the backend for BeanGPT, a Python tool that turns
+              machine-learning yield predictions into actionable recommendations
+              for dry bean breeders.
             </p>
             <ul className="tech-tags" aria-label="Technologies used">
               <li>Python</li>
@@ -82,37 +83,42 @@ export default function App() {
         </article>
       </section>
 
-      <section id="projects" className="showcase-section">
-        <h2>Projects</h2>
+      {[
+        { id: "projects", title: "Projects", items: projects },
+        { id: "coming-soon", title: "Coming soon…", items: upcomingProjects },
+      ].map(({ id, title, items }) => (
+        <section id={id} className="showcase-section" key={id}>
+          <h2>{title}</h2>
 
-        {projects.map(({ name, stack, description, url }) => (
-          <article className="showcase-row" key={name}>
-            {url ? (
-              <a
-                className="showcase-icon"
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`View ${name} on GitHub (opens in a new tab)`}
-              >
-                <FaGithub aria-hidden="true" />
-              </a>
-            ) : (
-              <span aria-hidden="true" />
-            )}
+          {items.map(({ name, stack, description, url }) => (
+            <article className="showcase-row" key={name}>
+              {url ? (
+                <a
+                  className="showcase-icon"
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${name} on GitHub (opens in a new tab)`}
+                >
+                  <FaGithub aria-hidden="true" />
+                </a>
+              ) : (
+                <span aria-hidden="true" />
+              )}
 
-            <div>
-              <h3>{name}</h3>
-              <p>{description}</p>
-              <ul className="tech-tags" aria-label="Technologies used">
-                {stack.map((technology) => (
-                  <li key={technology}>{technology}</li>
-                ))}
-              </ul>
-            </div>
-          </article>
-        ))}
-      </section>
+              <div>
+                <h3>{name}</h3>
+                <p>{description}</p>
+                <ul className="tech-tags" aria-label="Technologies used">
+                  {stack.map((technology) => (
+                    <li key={technology}>{technology}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </section>
+      ))}
 
       <footer id="contact" className="contact-footer">
         <nav className="contact-links" aria-label="Contact links">
@@ -140,5 +146,5 @@ export default function App() {
         </nav>
       </footer>
     </main>
-  )
+  );
 }
