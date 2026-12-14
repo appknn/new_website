@@ -85,7 +85,11 @@ export default function App() {
 
       {[
         { id: "projects", title: "Projects", items: projects },
-        { id: "coming-soon", title: "Coming soon…", items: upcomingProjects },
+        {
+          id: "coming-soon",
+          title: "I'm working on...",
+          items: upcomingProjects,
+        },
       ].map(({ id, title, items }) => (
         <section id={id} className="showcase-section" key={id}>
           <h2>{title}</h2>
